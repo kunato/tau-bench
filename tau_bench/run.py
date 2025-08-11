@@ -102,6 +102,7 @@ def run(config: RunConfig) -> List[EnvRunResult]:
             print("-----")
             with lock:
                 data = []
+                os.makedirs(os.path.dirname(ckpt_path), exist_ok=True)
                 if os.path.exists(ckpt_path):
                     with open(ckpt_path, "r") as f:
                         data = json.load(f)
